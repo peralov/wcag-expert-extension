@@ -1,0 +1,87 @@
+// Content script styles - injected into the page
+// These styles apply to WCAG Expert's overlay elements in the host page
+// Using VS Code Dark Modern theme colors
+
+// Viewport shift classes - applied to html element to make room for dock
+// This pushes the page content instead of overlaying on top
+.wcag-expert-viewport--right {
+	margin-right: var(--wcag-expert-dock-width, 360px) !important;
+	overflow-x: auto;
+}
+
+.wcag-expert-viewport--bottom {
+	margin-bottom: var(--wcag-expert-dock-height, max(40vh, 280px)) !important;
+	overflow-y: auto;
+}
+
+// Define CSS variables scoped to WCAG Expert elements
+.wcag-expert-root {
+	--sr-color-accent: #0078d4;
+	--sr-color-bg: #1f1f1f;
+	--sr-color-border: #3c3c3c;
+	--sr-z-overlay: 2147483647;
+	--sr-z-highlight: 2147483646;
+
+	position: fixed;
+	z-index: var(--sr-z-overlay);
+	font-family: 'Roboto', sans-serif;
+}
+
+.wcag-expert-root--right {
+	top: 0;
+	right: 0;
+	width: 360px;
+	height: 100vh;
+	box-shadow: -2px 0 8px rgb(0 0 0 / 50%);
+	border-left: 1px solid var(--sr-color-border);
+}
+
+.wcag-expert-root--bottom {
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 40vh;
+	min-height: 280px;
+	box-shadow: 0 -2px 8px rgb(0 0 0 / 50%);
+	border-top: 1px solid var(--sr-color-border);
+}
+
+.wcag-expert-frame {
+	width: 100%;
+	height: 100%;
+	border: none;
+	background-color: var(--sr-color-bg);
+}
+
+// Highlight box - VS Code style selection
+// Needs its own CSS vars since it's a sibling, not child of .wcag-expert-root
+.wcag-expert-highlight-box {
+	--sr-color-accent: #0078d4;
+	--sr-z-highlight: 2147483646;
+
+	position: fixed;
+	top: var(--wcag-expert-top, 0);
+	left: var(--wcag-expert-left, 0);
+	width: var(--wcag-expert-width, 0);
+	height: var(--wcag-expert-height, 0);
+	pointer-events: none;
+	border: 2px solid var(--sr-color-accent);
+	background-color: rgb(0 120 212 / 10%);
+	border-radius: 2px;
+	z-index: var(--sr-z-highlight);
+	opacity: 0;
+	transition: opacity 100ms ease;
+}
+
+.wcag-expert-highlight-box--visible {
+	opacity: 1;
+}
+
+// Inspecting state
+.wcag-expert-is-inspecting {
+	cursor: crosshair !important;
+
+	* {
+		cursor: crosshair !important;
+	}
+}

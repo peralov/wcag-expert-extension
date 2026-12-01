@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<!-- VIOLATION: 3.1.1 Language of Page - Missing lang attribute -->
+<html>
+<head>
+	<meta charset="UTF-8">
+	<!-- VIOLATION: 1.4.4 Resize Text - Viewport disables zoom (meta-viewport) -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<!-- VIOLATION: 2.4.2 Page Titled - Generic title -->
+	<title>Page</title>
+	<link rel="stylesheet" href="wcag-issues.css">
+</head>
+<body>
+	<!-- VIOLATION: 2.4.1 Bypass Blocks - No skip link to main content -->
+	
+	<header>
+		<h1>WCAG 2.2 Test Page - Accessibility Violations</h1>
+		<p>This page contains intentional accessibility violations for testing purposes. Each violation is clearly marked in a separate test element.</p>
+	</header>
+
+	<!-- ============================================ -->
+	<!-- 1. PERCEIVABLE -->
+	<!-- ============================================ -->
+	
+	<section id="perceivable">
+		<h2>1. Perceivable</h2>
+		
+		<!-- 1.1.1 Non-text Content -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.1.1 Non-text Content</h3>
+			<div class="test-group-description">Images must have appropriate alt text</div>
+			
+			<!-- TEST ELEMENT 1: Missing alt attribute -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/150" width="150" height="150">
+			</div>
+			
+			<!-- TEST ELEMENT 2: Empty alt on informative image -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/100" alt="" width="100" height="100">
+			</div>
+			
+			<!-- TEST ELEMENT 3: Non-descriptive alt -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/120" alt="image.jpg" width="120" height="120">
+			</div>
+			
+			<!-- TEST ELEMENT 4: Alt text too long -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/80" alt="This is an extremely long alt text that goes on and on describing every single detail of the image in a way that is not helpful for screen reader users because it contains far too much information and makes it difficult to understand what the image is actually about in a concise manner" width="80" height="80">
+			</div>
+			
+			<!-- TEST ELEMENT 5: Number-only alt text -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/90" alt="12345" width="90" height="90">
+			</div>
+			
+			<!-- TEST ELEMENT 6: Dash-separated alt text (filename-like) -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/95" alt="hero-banner-summer-2024" width="95" height="95">
+			</div>
+			
+			<!-- TEST ELEMENT 7: Underscore-separated alt text (filename-like) -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/85" alt="product_image_main" width="85" height="85">
+			</div>
+			
+			<!-- TEST ELEMENT 8: Generic placeholder alt text -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/100" alt="image" width="100" height="100">
+			</div>
+			
+			<!-- TEST ELEMENT 9: Another generic placeholder -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/100" alt="photo" width="100" height="100">
+			</div>
+			
+			<!-- TEST ELEMENT 10: UUID/hash-like alt text -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/88" alt="a1b2c3d4e5f6" width="88" height="88">
+			</div>
+			
+			<!-- TEST ELEMENT 11: Filename with extension -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/92" alt="DSC_0042.png" width="92" height="92">
+			</div>
+			
+			<!-- TEST ELEMENT 12: Redundant alt text (image-redundant-alt) -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/100" alt="Image of a sunset over the ocean" width="100" height="100">
+			</div>
+			
+			<!-- TEST ELEMENT 13: Input image without alt (input-image-alt) -->
+			<div class="test-element">
+				<input type="image" src="https://via.placeholder.com/80x30?text=Submit" width="80" height="30">
+			</div>
+			
+			<!-- TEST ELEMENT 14: role="img" without accessible name (role-img-alt) -->
+			<div class="test-element">
+				<div role="img" class="decorative-graphic">
+					★★★★☆
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 15: SVG without accessible name (svg-img-alt) -->
+			<div class="test-element">
+				<svg width="50" height="50" viewBox="0 0 50 50">
+					<circle cx="25" cy="25" r="20" fill="#007bff"/>
+				</svg>
+			</div>
+		</div>
+
+		<!-- 1.2.1 Audio-only and Video-only (Prerecorded) -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.2.1 Audio-only and Video-only (Prerecorded)</h3>
+			<div class="test-group-description">Pre-recorded audio/video must have text alternatives</div>
+			
+			<!-- TEST ELEMENT 1: Audio without transcript -->
+			<div class="test-element">
+				<audio controls>
+					<source src="podcast-episode.mp3" type="audio/mpeg">
+					Your browser does not support audio.
+				</audio>
+				<p>Listen to our podcast about web development.</p>
+				<!-- Missing: transcript or text alternative -->
+			</div>
+			
+			<!-- TEST ELEMENT 2: Video without audio description -->
+			<div class="test-element">
+				<video width="320" height="180" controls>
+					<source src="silent-demo.mp4" type="video/mp4">
+					Your browser does not support video.
+				</video>
+				<p>Silent product demonstration video.</p>
+				<!-- Missing: audio description or text alternative -->
+			</div>
+		</div>
+
+		<!-- 1.2.2 Captions (Prerecorded) -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.2.2 Captions (Prerecorded)</h3>
+			<div class="test-group-description">Videos with audio must have captions</div>
+			
+			<!-- TEST ELEMENT 1: Video without captions -->
+			<div class="test-element">
+				<video width="320" height="180" controls>
+					<source src="interview.mp4" type="video/mp4">
+					Your browser does not support video.
+				</video>
+				<p>Interview with the CEO discussing company strategy.</p>
+				<!-- Missing: <track kind="captions"> -->
+			</div>
+		</div>
+
+		<!-- 1.2.3 Audio Description or Media Alternative (Prerecorded) -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.2.3 Audio Description or Media Alternative</h3>
+			<div class="test-group-description">Videos must have audio descriptions for visual content</div>
+			
+			<!-- TEST ELEMENT 1: Video without audio description -->
+			<div class="test-element">
+				<video width="320" height="180" controls>
+					<source src="tutorial.mp4" type="video/mp4">
+					Your browser does not support video.
+				</video>
+				<p>Tutorial showing how to use the software interface.</p>
+				<!-- Missing: audio description track or full text alternative -->
+			</div>
+		</div>
+
+		<!-- 1.2.5 Audio Description (Prerecorded) - AA -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.2.5 Audio Description (Prerecorded)</h3>
+			<div class="test-group-description">Videos must have audio descriptions (AA level)</div>
+			
+			<!-- TEST ELEMENT 1: Video without audio description -->
+			<div class="test-element">
+				<video width="320" height="180" controls>
+					<source src="documentary.mp4" type="video/mp4">
+					Your browser does not support video.
+				</video>
+				<p>Documentary featuring important visual scenes.</p>
+				<!-- Missing: <track kind="descriptions"> -->
+			</div>
+		</div>
+
+		<!-- 1.3.1 Info and Relationships -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.3.1 Info and Relationships</h3>
+			<div class="test-group-description">Form inputs must have proper labels and associations</div>
+			
+			<!-- TEST ELEMENT 1: Input without label -->
+			<div class="test-element">
+				<input type="text" placeholder="Enter your name">
+			</div>
+			
+			<!-- TEST ELEMENT 1b: Input with only title attribute (label-title-only) -->
+			<div class="test-element">
+				<input type="text" title="Search the site" placeholder="Search...">
+			</div>
+			
+			<!-- TEST ELEMENT 2: Label not associated -->
+			<div class="test-element">
+				<label>Email Address</label>
+				<input type="email" id="email-field">
+			</div>
+			
+			<!-- TEST ELEMENT 3: Checkbox without label -->
+			<div class="test-element">
+				<input type="checkbox" id="agree">
+			</div>
+			
+			<!-- TEST ELEMENT 4: Radio without fieldset/legend -->
+			<div class="test-element">
+				<input type="radio" name="size" value="small"> Small
+				<input type="radio" name="size" value="medium"> Medium
+				<input type="radio" name="size" value="large"> Large
+			</div>
+			
+			<!-- TEST ELEMENT 5: Data table without headers -->
+			<div class="test-element">
+				<table border="1">
+					<tr><td>Product</td><td>Price</td><td>Quantity</td></tr>
+					<tr><td>Widget</td><td>$10</td><td>5</td></tr>
+					<tr><td>Gadget</td><td>$25</td><td>3</td></tr>
+				</table>
+			</div>
+			
+			<!-- TEST ELEMENT 6: List without proper markup -->
+			<div class="test-element">
+				<p>Features:</p>
+				<p>• Fast loading</p>
+				<p>• Responsive design</p>
+				<p>• Easy to use</p>
+				<!-- Should be a proper <ul> or <ol> -->
+			</div>
+		</div>
+
+		<!-- 1.3.2 Meaningful Sequence -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.3.2 Meaningful Sequence</h3>
+			<div class="test-group-description">Reading order must match visual order</div>
+			
+			<!-- TEST ELEMENT 1: CSS reverses visual order -->
+			<div class="test-element">
+				<p>Steps to complete (read in DOM order: 1, 2, 3 but displayed reversed):</p>
+				<div class="flex-reverse">
+					<span>Step 1: Register</span>
+					<span>Step 2: Verify</span>
+					<span>Step 3: Complete</span>
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Float causes reading order issues -->
+			<div class="test-element">
+				<div class="float-container">
+					<div class="float-right">This appears on the right but is first in DOM.</div>
+					<div class="float-left">This appears on the left but is second in DOM.</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 1.3.3 Sensory Characteristics -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.3.3 Sensory Characteristics</h3>
+			<div class="test-group-description">Instructions must not rely solely on sensory characteristics</div>
+			
+			<!-- TEST ELEMENT 1: Instructions rely on shape -->
+			<div class="test-element">
+				<p>Click the round button to submit.</p>
+				<button class="btn-round">Go</button>
+				<button class="btn-square">Cancel</button>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Instructions rely on position -->
+			<div class="test-element">
+				<p>Use the button on the right to proceed.</p>
+				<div class="flex-between">
+					<button>Back</button>
+					<button>Next</button>
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 3: Instructions rely on color alone -->
+			<div class="test-element">
+				<p>Click the green button to confirm.</p>
+				<button class="btn-confirm">Confirm</button>
+				<button class="btn-danger">Delete</button>
+			</div>
+		</div>
+
+		<!-- 1.3.4 Orientation -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.3.4 Orientation</h3>
+			<div class="test-group-description">Content must not be restricted to a single orientation</div>
+			
+			<!-- TEST ELEMENT 1: Content locked to landscape -->
+			<div class="test-element">
+				<div class="orientation-box">
+					<p>⚠️ This content only works in landscape mode. Please rotate your device.</p>
+				</div>
+				<!-- Using CSS: @media (orientation: portrait) { display: none; } -->
+			</div>
+		</div>
+
+		<!-- 1.3.5 Identify Input Purpose -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.3.5 Identify Input Purpose</h3>
+			<div class="test-group-description">Identity fields should have autocomplete attributes</div>
+			
+			<!-- TEST ELEMENT 1: Missing autocomplete on name -->
+			<div class="test-element">
+				<label for="user-name">Name:</label>
+				<input type="text" id="user-name">
+			</div>
+			
+			<!-- TEST ELEMENT 2: Missing autocomplete on email -->
+			<div class="test-element">
+				<label for="user-email">Email:</label>
+				<input type="email" id="user-email">
+			</div>
+			
+			<!-- TEST ELEMENT 3: Missing autocomplete on phone -->
+			<div class="test-element">
+				<label for="user-phone">Phone:</label>
+				<input type="tel" id="user-phone">
+			</div>
+			
+			<!-- TEST ELEMENT 4: Missing autocomplete on address -->
+			<div class="test-element">
+				<label for="user-address">Street Address:</label>
+				<input type="text" id="user-address">
+			</div>
+			
+			<!-- TEST ELEMENT 5: Missing autocomplete on credit card -->
+			<div class="test-element">
+				<label for="cc-number">Credit Card Number:</label>
+				<input type="text" id="cc-number" inputmode="numeric">
+			</div>
+		</div>
+
+		<!-- 1.4.1 Use of Color -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.4.1 Use of Color</h3>
+			<div class="test-group-description">Information must not be conveyed by color alone</div>
+			
+			<!-- TEST ELEMENT 1: Color-only indication -->
+			<div class="test-element">
+				<p>Required fields are shown in <span class="text-red">red</span>.</p>
+				<span class="text-red">Name</span>: <input type="text">
+			</div>
+			
+			<!-- TEST ELEMENT 2: Link distinguished only by color -->
+			<div class="test-element">
+				<p>Read our <span class="text-blue">terms of service</span> before continuing.</p>
+				<!-- Link without underline, only color distinguishes it -->
+			</div>
+			
+			<!-- TEST ELEMENT 3: Status indicated only by color -->
+			<div class="test-element">
+				<p>Order status:</p>
+				<ul class="list-unstyled">
+					<li><span class="text-green">●</span> Shipped</li>
+					<li><span class="text-orange">●</span> Processing</li>
+					<li><span class="text-red">●</span> Cancelled</li>
+				</ul>
+			</div>
+		</div>
+
+		<!-- 1.4.2 Audio Control -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.4.2 Audio Control</h3>
+			<div class="test-group-description">Auto-playing audio must have controls</div>
+			
+			<!-- TEST ELEMENT 1: Audio without pause mechanism -->
+			<div class="test-element">
+				<audio autoplay loop>
+					<source src="background-music.mp3" type="audio/mpeg">
+				</audio>
+				<p>🔊 Background music is playing (no visible controls)</p>
+				<!-- autoplay without visible controls or pause mechanism -->
+			</div>
+		</div>
+
+		<!-- 1.4.3 Contrast (Minimum) -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.4.3 Contrast (Minimum)</h3>
+			<div class="test-group-description">Text must meet minimum contrast ratios</div>
+			
+			<!-- TEST ELEMENT 1: Low contrast text -->
+			<div class="test-element">
+				<p class="low-contrast">This text has very low contrast and is hard to read.</p>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Gray text on white -->
+			<div class="test-element">
+				<p class="contrast-gray-on-white">Gray text on white background.</p>
+			</div>
+			
+			<!-- TEST ELEMENT 3: Low contrast button -->
+			<div class="test-element">
+				<button class="btn-low-contrast">Low Contrast Button</button>
+			</div>
+			
+			<!-- TEST ELEMENT 4: Low contrast placeholder -->
+			<div class="test-element">
+				<input type="text" placeholder="Light placeholder text" class="input-low-contrast-bg">
+			</div>
+		</div>
+
+		<!-- 1.4.4 Resize Text -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.4.4 Resize Text</h3>
+			<div class="test-group-description">Text must be resizable up to 200% without loss of content</div>
+			
+			<!-- TEST ELEMENT 1: Fixed font size with overflow hidden -->
+			<div class="test-element">
+				<div class="no-resize">
+					This text is set to a fixed size and its container clips overflow, so when text is enlarged it will be cut off.
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Viewport units for text -->
+			<div class="test-element">
+				<p class="text-viewport-units">This text uses viewport units and won't scale with browser zoom.</p>
+			</div>
+		</div>
+
+		<!-- 1.4.5 Images of Text -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.4.5 Images of Text</h3>
+			<div class="test-group-description">Text should be used instead of images of text</div>
+			
+			<!-- TEST ELEMENT 1: Logo-like text as image -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/300x60?text=COMPANY+NAME" alt="Company Name" width="300" height="60">
+				<!-- Should use actual text with CSS styling -->
+			</div>
+			
+			<!-- TEST ELEMENT 2: Quote as image -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/400x100?text=Inspirational+Quote+Here" alt="Quote" width="400" height="100">
+				<!-- Should use blockquote with text -->
+			</div>
+			
+			<!-- TEST ELEMENT 3: Button as image -->
+			<div class="test-element">
+				<img src="https://via.placeholder.com/120x40?text=Click+Here" alt="Click Here" class="cursor-pointer" width="120" height="40">
+				<!-- Should be an actual button element -->
+			</div>
+		</div>
+
+		<!-- 1.4.10 Reflow -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.4.10 Reflow</h3>
+			<div class="test-group-description">Content must reflow without horizontal scrolling at 320px width</div>
+			
+			<!-- TEST ELEMENT 1: Fixed width content -->
+			<div class="test-element">
+				<div class="no-reflow">
+					This content has a fixed width of 500px and will cause horizontal scrolling on narrow screens. It does not adapt to smaller viewport sizes properly.
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Horizontal table -->
+			<div class="test-element">
+				<table class="table-wide">
+					<tr>
+						<th>Column 1</th>
+						<th>Column 2</th>
+						<th>Column 3</th>
+						<th>Column 4</th>
+						<th>Column 5</th>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+		<!-- 1.4.11 Non-text Contrast -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.4.11 Non-text Contrast</h3>
+			<div class="test-group-description">UI components must meet contrast requirements</div>
+			
+			<!-- TEST ELEMENT 1: Low contrast form control border -->
+			<div class="test-element">
+				<input type="text" class="input-low-contrast-border" placeholder="Low contrast border">
+			</div>
+			
+			<!-- TEST ELEMENT 2: Low contrast checkbox -->
+			<div class="test-element">
+				<input type="checkbox" class="opacity-low">
+			</div>
+			
+			<!-- TEST ELEMENT 3: Low contrast icon -->
+			<div class="test-element">
+				<button class="btn-icon-low-contrast">
+					<span class="icon-low-contrast">★</span> Favorite
+				</button>
+			</div>
+		</div>
+
+		<!-- 1.4.12 Text Spacing -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.4.12 Text Spacing</h3>
+			<div class="test-group-description">Content must adapt to increased text spacing</div>
+			
+			<!-- TEST ELEMENT 1: Tight spacing that clips -->
+			<div class="test-element">
+				<div class="fixed-height-20">
+					<p class="tight-text">This text has tight spacing and will be clipped when spacing is increased.</p>
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Fixed height container -->
+			<div class="test-element">
+				<div class="fixed-height-40">
+					<p>This container has fixed height and will clip text when line-height is increased.</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- 1.4.13 Content on Hover or Focus -->
+		<div class="test-group">
+			<h3 class="test-group-title">1.4.13 Content on Hover or Focus</h3>
+			<div class="test-group-description">Hover/focus content must be dismissible and persistent</div>
+			
+			<!-- TEST ELEMENT 1: Tooltip that can't be dismissed -->
+			<div class="test-element">
+				<span class="hover-content">
+					Hover over me ⓘ
+					<span class="tooltip">
+						This tooltip appears on hover but cannot be dismissed with Escape key and may disappear before the user can read it.
+					</span>
+				</span>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Content that disappears too quickly -->
+			<div class="test-element">
+				<button onmouseover="this.nextElementSibling.style.display='block'" onmouseout="this.nextElementSibling.style.display='none'">
+					Show Help
+				</button>
+				<div class="help-popup">
+					This help text disappears when moving the mouse away, making it hard to read for some users.
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================ -->
+	<!-- 2. OPERABLE -->
+	<!-- ============================================ -->
+	
+	<section id="operable">
+		<h2>2. Operable</h2>
+		
+		<!-- 2.1.1 Keyboard -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.1.1 Keyboard</h3>
+			<div class="test-group-description">All functionality must be keyboard accessible</div>
+			
+			<!-- TEST ELEMENT 1: Div acting as button -->
+			<div class="test-element">
+				<div onclick="alert('clicked')" class="fake-button">
+					Click Me (div)
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Span as link -->
+			<div class="test-element">
+				<span onclick="location.href='#'" class="fake-link">
+					Fake Link (span)
+				</span>
+			</div>
+			
+			<!-- TEST ELEMENT 3: Custom dropdown without keyboard -->
+			<div class="test-element">
+				<div onclick="this.querySelector('ul').style.display='block'" class="fake-dropdown">
+					Select Option ▼
+					<ul class="fake-dropdown-menu">
+						<li onclick="alert('Option 1')">Option 1</li>
+						<li onclick="alert('Option 2')">Option 2</li>
+					</ul>
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 4: Drag-only functionality -->
+			<div class="test-element">
+				<div draggable="true" class="draggable-item">
+					📦 Drag this item (no keyboard alternative)
+				</div>
+			</div>
+		</div>
+
+		<!-- 2.1.2 No Keyboard Trap -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.1.2 No Keyboard Trap</h3>
+			<div class="test-group-description">Users must be able to navigate away using keyboard</div>
+			
+			<!-- TEST ELEMENT 1: Modal without escape -->
+			<div class="test-element">
+				<div class="modal-box">
+					<p><strong>Simulated Modal Dialog</strong></p>
+					<p>This modal traps focus inside but has no way to close with keyboard.</p>
+					<input type="text" placeholder="You're trapped here...">
+					<button>OK</button>
+					<!-- Missing: Escape key handler, focus trap with exit -->
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Widget with custom tab handling -->
+			<div class="test-element">
+				<div tabindex="0" class="widget-box">
+					<p>Custom widget that captures Tab key (simulated)</p>
+					<input type="text" placeholder="Field 1">
+					<input type="text" placeholder="Field 2 - Tab might loop here forever">
+					<!-- Tab behavior overridden without standard navigation -->
+				</div>
+			</div>
+		</div>
+
+		<!-- 2.1.4 Character Key Shortcuts -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.1.4 Character Key Shortcuts</h3>
+			<div class="test-group-description">Single-key shortcuts must be remappable or disableable</div>
+			
+			<!-- TEST ELEMENT 1: Single character shortcut -->
+			<div class="test-element">
+				<p>Press 'S' to save, 'D' to delete (no way to disable or remap)</p>
+				<button>Save (S)</button>
+				<button>Delete (D)</button>
+				<!-- accesskey without modifier is problematic -->
+			</div>
+			
+			<!-- TEST ELEMENT 2: Print key shortcut -->
+			<div class="test-element">
+				<p>Keyboard shortcut: Press 'P' to print</p>
+				<button accesskey="p">Print</button>
+				<!-- Single letter accesskey conflicts with screen readers -->
+			</div>
+		</div>
+
+		<!-- 2.2.2 Pause, Stop, Hide -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.2.2 Pause, Stop, Hide</h3>
+			<div class="test-group-description">Moving, blinking, or auto-updating content must be pausable</div>
+			
+			<!-- TEST ELEMENT 1: Auto-scrolling content -->
+			<div class="test-element">
+				<div class="marquee-container">
+					<marquee>Breaking news: This text scrolls automatically with no way to pause it!</marquee>
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Blinking text -->
+			<div class="test-element">
+				<p class="blink">⚠️ Important: This text blinks continuously!</p>
+			</div>
+			
+			<!-- TEST ELEMENT 3: Auto-updating content -->
+			<div class="test-element">
+				<div class="live-update-box">
+					<p>Live stock price: $142.57 (updates every 5 seconds, no pause control)</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- 2.4.1 Bypass Blocks -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.4.1 Bypass Blocks</h3>
+			<div class="test-group-description">Pages must have a mechanism to bypass repeated content</div>
+			
+			<!-- TEST ELEMENT 1: No skip link -->
+			<div class="test-element">
+				<nav class="nav-dark">
+					<a href="#">Home</a>
+					<a href="#">About</a>
+					<a href="#">Products</a>
+					<a href="#">Services</a>
+					<a href="#">Contact</a>
+				</nav>
+				<p class="margin-top-sm">This navigation has no skip link to bypass it.</p>
+			</div>
+		</div>
+
+		<!-- 2.4.2 Page Titled -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.4.2 Page Titled</h3>
+			<div class="test-group-description">Pages must have descriptive titles</div>
+			
+			<!-- TEST ELEMENT: Note - the actual violation is in the <head> -->
+			<div class="test-element">
+				<p>⚠️ This page has a generic title: <code>&lt;title&gt;Page&lt;/title&gt;</code></p>
+				<p>Titles should be descriptive, like "WCAG 2.2 Test Page - Accessibility Violations"</p>
+			</div>
+		</div>
+
+		<!-- 2.4.3 Focus Order -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.4.3 Focus Order</h3>
+			<div class="test-group-description">Focus order must be logical and meaningful</div>
+			
+			<!-- TEST ELEMENT 1: Illogical tabindex -->
+			<div class="test-element">
+				<p>Tab through these fields (order is scrambled by tabindex):</p>
+				<div class="custom-order">
+					<label>Third: <input type="text" tabindex="3" placeholder="Third (tabindex=3)"></label>
+					<label>First: <input type="text" tabindex="1" placeholder="First (tabindex=1)"></label>
+					<label>Second: <input type="text" tabindex="2" placeholder="Second (tabindex=2)"></label>
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Positive tabindex breaking flow -->
+			<div class="test-element">
+				<label>Field 1: <input type="text" placeholder="Normal field 1"></label>
+				<label>Jump field: <input type="text" tabindex="1" placeholder="This jumps to the front!"></label>
+				<label>Field 2: <input type="text" placeholder="Normal field 2"></label>
+			</div>
+		</div>
+
+		<!-- 2.4.4 Link Purpose -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.4.4 Link Purpose (In Context)</h3>
+			<div class="test-group-description">Links must have descriptive text</div>
+			
+			<!-- TEST ELEMENT 1: Vague link "click here" -->
+			<div class="test-element">
+				<p>To learn more about accessibility, <a href="#">click here</a>.</p>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Vague link "here" -->
+			<div class="test-element">
+				<p>Read our documentation <a href="#">here</a>.</p>
+			</div>
+			
+			<!-- TEST ELEMENT 3: Vague link "Read more" -->
+			<div class="test-element">
+				<p><a href="#">Read more</a></p>
+			</div>
+			
+			<!-- TEST ELEMENT 4: Vague link "Learn more" -->
+			<div class="test-element">
+				<p><a href="#">Learn more</a></p>
+			</div>
+			
+			<!-- TEST ELEMENT 5: Vague link "More" -->
+			<div class="test-element">
+				<p><a href="#">More</a></p>
+			</div>
+			
+			<!-- TEST ELEMENT 6: URL as link text -->
+			<div class="test-element">
+				<p><a href="https://example.com">https://example.com/very/long/path/to/resource</a></p>
+			</div>
+			
+			<!-- TEST ELEMENT 7: Image link without alt -->
+			<div class="test-element">
+				<a href="#"><img src="https://via.placeholder.com/50"></a>
+			</div>
+			
+			<!-- TEST ELEMENT 8: Identical link text, different destinations -->
+			<div class="test-element">
+				<p><a href="/products">View details</a> | <a href="/services">View details</a></p>
+			</div>
+		</div>
+
+		<!-- 2.4.6 Headings and Labels -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.4.6 Headings and Labels</h3>
+			<div class="test-group-description">Headings must follow a logical hierarchy</div>
+			
+			<!-- TEST ELEMENT 1: Skipped heading levels -->
+			<div class="test-element">
+				<h1>Main Title</h1>
+				<h4>Skipped to H4</h4>
+				<h6>Then H6</h6>
+				<h2>Back to H2</h2>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Non-descriptive heading -->
+			<div class="test-element">
+				<h3>Section</h3>
+				<p>This heading doesn't describe the content.</p>
+			</div>
+		</div>
+
+		<!-- 2.4.7 Focus Visible -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.4.7 Focus Visible</h3>
+			<div class="test-group-description">Focus indicators must be visible</div>
+			
+			<!-- TEST ELEMENT 1: Button without focus -->
+			<div class="test-element">
+				<button class="no-focus">No Focus Ring</button>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Link without focus -->
+			<div class="test-element">
+				<a href="#" class="no-focus">Link without focus</a>
+			</div>
+			
+			<!-- TEST ELEMENT 3: Input without focus -->
+			<div class="test-element">
+				<input type="text" class="no-focus" placeholder="Input without focus">
+			</div>
+			
+			<!-- TEST ELEMENT 4: Custom button without focus -->
+			<div class="test-element">
+				<div role="button" tabindex="0" class="custom-button-no-focus">
+					Custom button (no focus indicator)
+				</div>
+			</div>
+		</div>
+
+		<!-- 2.4.11 Focus Not Obscured (Minimum) -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.4.11 Focus Not Obscured (Minimum)</h3>
+			<div class="test-group-description">Focused elements must not be completely hidden by other content</div>
+			
+			<!-- TEST ELEMENT 1: Sticky footer obscures focus -->
+			<div class="test-element">
+				<p>Scroll down and focus will be obscured by a fixed banner at the bottom of this page.</p>
+				<input type="text" placeholder="Focus may be hidden behind sticky footer">
+				<button>Button that may be obscured</button>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Sticky header obscures content -->
+			<div class="test-element">
+				<div class="scroll-container">
+					<div class="sticky-header">Sticky Header</div>
+					<input type="text" placeholder="Focus here might be hidden">
+					<br><br>
+					<button>Focus me</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- 2.5.1 Pointer Gestures -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.5.1 Pointer Gestures</h3>
+			<div class="test-group-description">Multipoint or path-based gestures must have single-pointer alternatives</div>
+			
+			<!-- TEST ELEMENT 1: Pinch-to-zoom only -->
+			<div class="test-element">
+				<div class="gesture-box">
+					<p>📍 Pinch to zoom the map (no zoom buttons available)</p>
+					<p class="text-muted text-small">No single-pointer alternative provided</p>
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Swipe-only carousel -->
+			<div class="test-element">
+				<div class="gesture-box">
+					<p>👆 Swipe left/right to navigate (no buttons)</p>
+					<div class="carousel-dots">
+						<span>●</span><span class="dot-inactive">○</span><span class="dot-inactive">○</span>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 2.5.2 Pointer Cancellation -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.5.2 Pointer Cancellation</h3>
+			<div class="test-group-description">Actions must complete on up-event or be reversible</div>
+			
+			<!-- TEST ELEMENT 1: Action on mousedown -->
+			<div class="test-element">
+				<button onmousedown="alert('Action triggered on mouse down - cannot cancel!')">
+					Triggers on Mouse Down (cannot cancel)
+				</button>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Irreversible action on down -->
+			<div class="test-element">
+				<button onmousedown="alert('Delete initiated immediately!')">
+					Delete (no confirmation, triggers on press)
+				</button>
+			</div>
+		</div>
+
+		<!-- 2.5.3 Label in Name -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.5.3 Label in Name</h3>
+			<div class="test-group-description">Accessible name must contain visible label text</div>
+			
+			<!-- TEST ELEMENT 1: aria-label doesn't contain visible text -->
+			<div class="test-element">
+				<button aria-label="Submit form data">Send</button>
+			</div>
+			
+			<!-- TEST ELEMENT 2: aria-label doesn't contain visible text -->
+			<div class="test-element">
+				<button aria-label="Navigate to next page">→</button>
+			</div>
+			
+			<!-- TEST ELEMENT 3: aria-label contradicts visible text -->
+			<div class="test-element">
+				<button aria-label="Close dialog">Cancel</button>
+			</div>
+		</div>
+
+		<!-- 2.5.7 Dragging Movements -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.5.7 Dragging Movements</h3>
+			<div class="test-group-description">Drag functionality must have single-pointer alternatives</div>
+			
+			<!-- TEST ELEMENT 1: Drag-only reorder -->
+			<div class="test-element">
+				<p>Reorder items (drag only, no buttons):</p>
+				<ul class="drag-list">
+					<li class="drag-list-item" draggable="true">☰ Item 1</li>
+					<li class="drag-list-item" draggable="true">☰ Item 2</li>
+					<li class="drag-list-item" draggable="true">☰ Item 3</li>
+				</ul>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Drag-only slider -->
+			<div class="test-element">
+				<p>Adjust value by dragging (no keyboard input):</p>
+				<div class="slider-track">
+					<div class="slider-thumb"></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 2.5.8 Target Size (Minimum) -->
+		<div class="test-group">
+			<h3 class="test-group-title">2.5.8 Target Size (Minimum)</h3>
+			<div class="test-group-description">Touch targets must be at least 24x24px</div>
+			
+			<!-- TEST ELEMENT 1: Tiny button -->
+			<div class="test-element">
+				<button class="tiny-button">X</button>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Tiny button -->
+			<div class="test-element">
+				<button class="tiny-button">+</button>
+			</div>
+			
+			<!-- TEST ELEMENT 3: Tiny button -->
+			<div class="test-element">
+				<button class="tiny-button">-</button>
+			</div>
+			
+			<!-- TEST ELEMENT 4: Small icon link -->
+			<div class="test-element">
+				<a href="#" class="small-icon-link">🔍</a>
+			</div>
+			
+			<!-- TEST ELEMENT 5: Small icon link -->
+			<div class="test-element">
+				<a href="#" class="small-icon-link">⚙️</a>
+			</div>
+			
+			<!-- TEST ELEMENT 6: Crowded inline links -->
+			<div class="test-element">
+				<p class="crowded-links">
+					<a href="#">Link1</a> | <a href="#">Link2</a> | <a href="#">Link3</a> | <a href="#">Link4</a>
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================ -->
+	<!-- 3. UNDERSTANDABLE -->
+	<!-- ============================================ -->
+	
+	<section id="understandable">
+		<h2>3. Understandable</h2>
+		
+		<!-- 3.1.1 Language of Page -->
+		<div class="test-group">
+			<h3 class="test-group-title">3.1.1 Language of Page</h3>
+			<div class="test-group-description">Pages must declare their language</div>
+			
+			<!-- TEST ELEMENT: Note - the actual violation is in <html> tag -->
+			<div class="test-element">
+				<p>⚠️ This page is missing the <code>lang</code> attribute on the <code>&lt;html&gt;</code> element.</p>
+				<p>Should be: <code>&lt;html lang="en"&gt;</code></p>
+			</div>
+		</div>
+
+		<!-- 3.1.2 Language of Parts -->
+		<div class="test-group">
+			<h3 class="test-group-title">3.1.2 Language of Parts</h3>
+			<div class="test-group-description">Foreign language text must have lang attribute</div>
+			
+			<!-- TEST ELEMENT 1: French without lang -->
+			<div class="test-element">
+				<p>The French word for hello is <span>Bonjour</span>.</p>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Spanish without lang -->
+			<div class="test-element">
+				<p>In Spanish, goodbye is <span>Adiós</span>.</p>
+			</div>
+			
+			<!-- TEST ELEMENT 3: Japanese without lang -->
+			<div class="test-element">
+				<p><span>日本語</span> is Japanese for "Japanese language".</p>
+			</div>
+			
+			<!-- TEST ELEMENT 4: German without lang -->
+			<div class="test-element">
+				<p>The German word <span>Gesundheit</span> is often used in English.</p>
+			</div>
+		</div>
+
+		<!-- 3.2.1 On Focus -->
+		<div class="test-group">
+			<h3 class="test-group-title">3.2.1 On Focus</h3>
+			<div class="test-group-description">Focus must not cause unexpected changes</div>
+			
+			<!-- TEST ELEMENT 1: Opens new window on focus -->
+			<div class="test-element">
+				<p>This link opens a popup when focused (not clicked):</p>
+				<a href="#" onfocus="window.open('about:blank', 'popup', 'width=300,height=200')">Focus me to open popup</a>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Submits form on focus -->
+			<div class="test-element">
+				<form>
+					<input type="text" placeholder="Tabbing past this submits the form" onfocus="this.form.submit()">
+				</form>
+			</div>
+		</div>
+
+		<!-- 3.2.2 On Input -->
+		<div class="test-group">
+			<h3 class="test-group-title">3.2.2 On Input</h3>
+			<div class="test-group-description">Input changes must not be unexpected</div>
+			
+			<!-- TEST ELEMENT 1: Auto-submit on selection -->
+			<div class="test-element">
+				<label for="auto-country">Country (auto-submits):</label>
+				<select id="auto-country" onchange="alert('Form submitted!')">
+					<option>Select country</option>
+					<option>USA</option>
+					<option>Canada</option>
+					<option>UK</option>
+				</select>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Auto-navigate on selection -->
+			<div class="test-element">
+				<label for="auto-nav">Go to page (navigates on change):</label>
+				<select id="auto-nav" onchange="location.href='#'+this.value">
+					<option value="">Select page</option>
+					<option value="perceivable">Perceivable</option>
+					<option value="operable">Operable</option>
+				</select>
+			</div>
+		</div>
+
+		<!-- 3.2.6 Consistent Help -->
+		<div class="test-group">
+			<h3 class="test-group-title">3.2.6 Consistent Help</h3>
+			<div class="test-group-description">Help mechanisms must appear in consistent locations</div>
+			
+			<!-- TEST ELEMENT 1: Help in inconsistent location -->
+			<div class="test-element">
+				<p>On this page, help is in the footer. On other pages it might be in the header, sidebar, or a popup.</p>
+				<p class="help-note">Help link location varies across the site.</p>
+			</div>
+		</div>
+
+		<!-- 3.3.1 Error Identification -->
+		<div class="test-group">
+			<h3 class="test-group-title">3.3.1 Error Identification</h3>
+			<div class="test-group-description">Errors must be clearly identified</div>
+			
+			<!-- TEST ELEMENT 1: Error without programmatic association -->
+			<div class="test-element">
+				<label for="err-email">Email:</label>
+				<input type="text" id="err-email" class="input-error">
+				<span class="error-text">Invalid</span>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Error indicated only by color -->
+			<div class="test-element">
+				<label for="err-phone">Phone:</label>
+				<input type="text" id="err-phone" class="input-error-bg">
+				<!-- No text explanation of the error -->
+			</div>
+			
+			<!-- TEST ELEMENT 3: Generic error message -->
+			<div class="test-element">
+				<label for="err-name">Name:</label>
+				<input type="text" id="err-name">
+				<span class="error-text">Error</span>
+				<!-- Error message doesn't explain what's wrong -->
+			</div>
+		</div>
+
+		<!-- 3.3.2 Labels or Instructions -->
+		<div class="test-group">
+			<h3 class="test-group-title">3.3.2 Labels or Instructions</h3>
+			<div class="test-group-description">Required fields must be indicated</div>
+			
+			<!-- TEST ELEMENT 1: Required field not indicated -->
+			<div class="test-element">
+				<label for="req-name">Full Name:</label>
+				<input type="text" id="req-name" required>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Format requirement not indicated -->
+			<div class="test-element">
+				<label for="req-date">Date:</label>
+				<input type="text" id="req-date" placeholder="??/??/????">
+			</div>
+			
+			<!-- TEST ELEMENT 3: Password requirements not shown -->
+			<div class="test-element">
+				<label for="req-pass">Password:</label>
+				<input type="password" id="req-pass">
+				<!-- Requirements: 8 chars, uppercase, number, special - but not shown -->
+			</div>
+		</div>
+
+		<!-- 3.3.3 Error Suggestion -->
+		<div class="test-group">
+			<h3 class="test-group-title">3.3.3 Error Suggestion</h3>
+			<div class="test-group-description">Errors must suggest corrections when known</div>
+			
+			<!-- TEST ELEMENT 1: No suggestion for correction -->
+			<div class="test-element">
+				<label for="sug-email">Email:</label>
+				<input type="email" id="sug-email" value="user@gmial.com">
+				<span class="error-text">Invalid email format</span>
+				<!-- Should suggest: "Did you mean user@gmail.com?" -->
+			</div>
+			
+			<!-- TEST ELEMENT 2: No suggestion for valid options -->
+			<div class="test-element">
+				<label for="sug-state">State:</label>
+				<input type="text" id="sug-state" value="Kalifornia">
+				<span class="error-text">Invalid state</span>
+				<!-- Should suggest: "Did you mean California?" -->
+			</div>
+		</div>
+
+		<!-- 3.3.7 Redundant Entry -->
+		<div class="test-group">
+			<h3 class="test-group-title">3.3.7 Redundant Entry</h3>
+			<div class="test-group-description">Information already entered should be auto-populated</div>
+			
+			<!-- TEST ELEMENT 1: Asking for same info twice -->
+			<div class="test-element">
+				<p>Step 1 of checkout - you entered your address.</p>
+				<p>Step 2 of checkout - enter your address again for shipping:</p>
+				<label for="red-addr">Shipping Address:</label>
+				<input type="text" id="red-addr" placeholder="Re-enter your address">
+				<!-- Should auto-fill from step 1 or offer "same as billing" -->
+			</div>
+			
+			<!-- TEST ELEMENT 2: Confirm email -->
+			<div class="test-element">
+				<label for="red-email1">Email:</label>
+				<input type="email" id="red-email1">
+				<br><br>
+				<label for="red-email2">Confirm Email:</label>
+				<input type="email" id="red-email2" placeholder="Type your email again">
+			</div>
+		</div>
+
+		<!-- 3.3.8 Accessible Authentication (Minimum) -->
+		<div class="test-group">
+			<h3 class="test-group-title">3.3.8 Accessible Authentication (Minimum)</h3>
+			<div class="test-group-description">Authentication must not require cognitive tests</div>
+			
+			<!-- TEST ELEMENT 1: CAPTCHA with no alternative -->
+			<div class="test-element">
+				<p>Solve this CAPTCHA to continue:</p>
+				<div class="captcha-box">
+					X7k9M2
+				</div>
+				<input type="text" placeholder="Enter the characters above">
+				<!-- No audio alternative or accessible option -->
+			</div>
+			
+			<!-- TEST ELEMENT 2: Memory-based security question -->
+			<div class="test-element">
+				<label for="auth-q">What was the name of your first pet?</label>
+				<input type="text" id="auth-q">
+				<!-- Requires recall of information from memory -->
+			</div>
+			
+			<!-- TEST ELEMENT 3: Puzzle CAPTCHA -->
+			<div class="test-element">
+				<p>Drag the puzzle piece to complete the image:</p>
+				<div class="puzzle-box">
+					🧩 [Puzzle CAPTCHA]
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================ -->
+	<!-- 4. ROBUST -->
+	<!-- ============================================ -->
+	
+	<section id="robust">
+		<h2>4. Robust</h2>
+		
+		<!-- 4.1.2 Name, Role, Value -->
+		<div class="test-group">
+			<h3 class="test-group-title">4.1.2 Name, Role, Value</h3>
+			<div class="test-group-description">ARIA must be used correctly and elements must have accessible names</div>
+			
+			<!-- TEST ELEMENT 1: Invalid ARIA role -->
+			<div class="test-element">
+				<div role="invalid-role">Invalid role</div>
+			</div>
+			
+			<!-- TEST ELEMENT 2: ARIA state mismatch -->
+			<div class="test-element">
+				<button aria-expanded="yes">Should be true/false</button>
+			</div>
+			
+			<!-- TEST ELEMENT 3: aria-hidden on focusable -->
+			<div class="test-element">
+				<button aria-hidden="true">Hidden but focusable</button>
+			</div>
+			
+			<!-- TEST ELEMENT 4: Missing aria-label on icon button -->
+			<div class="test-element">
+				<button>🔔</button>
+			</div>
+			
+			<!-- TEST ELEMENT 5: Missing aria-label on icon button -->
+			<div class="test-element">
+				<button>☰</button>
+			</div>
+			
+			<!-- TEST ELEMENT 6: Missing aria-label on icon button -->
+			<div class="test-element">
+				<button>✕</button>
+			</div>
+			
+			<!-- TEST ELEMENT 7: aria-labelledby references non-existent ID -->
+			<div class="test-element">
+				<div role="region" aria-labelledby="non-existent-id">Broken reference</div>
+			</div>
+			
+			<!-- TEST ELEMENT 8: Redundant role on button -->
+			<div class="test-element">
+				<button role="button">Redundant role</button>
+			</div>
+			
+			<!-- TEST ELEMENT 9: Redundant role on link -->
+			<div class="test-element">
+				<a href="#" role="link">Redundant role on link</a>
+			</div>
+			
+			<!-- TEST ELEMENT 10: aria-label on non-interactive element -->
+			<div class="test-element">
+				<div aria-label="This won't be announced">Div with aria-label</div>
+			</div>
+			
+			<!-- TEST ELEMENT 11: Prohibited ARIA attributes -->
+			<div class="test-element">
+				<div role="presentation" aria-label="Label on presentation">Presentation with label</div>
+			</div>
+			
+			<!-- TEST ELEMENT 12: Missing required ARIA attributes -->
+			<div class="test-element">
+				<div role="slider" aria-label="Volume control">Slider without aria-valuenow</div>
+			</div>
+			
+			<!-- TEST ELEMENT 13: Invalid ARIA attribute value -->
+			<div class="test-element">
+				<div role="checkbox" aria-checked="maybe">Invalid checkbox state</div>
+			</div>
+			
+			<!-- TEST ELEMENT 14: aria-describedby references non-existent ID -->
+			<div class="test-element">
+				<button aria-describedby="missing-description-id">Help</button>
+			</div>
+			
+			<!-- TEST ELEMENT 15: Invalid ARIA attribute for element (aria-allowed-attr) -->
+			<div class="test-element">
+				<button aria-valuemax="100">Button with invalid aria-valuemax</button>
+			</div>
+			
+			<!-- TEST ELEMENT 16: Missing required ARIA children (aria-required-children) -->
+			<div class="test-element">
+				<div role="list">
+					<span>Item 1</span>
+					<span>Item 2</span>
+					<!-- Should have role="listitem" children -->
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 17: Missing required ARIA parent (aria-required-parent) -->
+			<div class="test-element">
+				<div role="listitem">Orphan list item</div>
+			</div>
+			
+			<!-- TEST ELEMENT 18: Typo in ARIA attribute (aria-valid-attr) -->
+			<div class="test-element">
+				<button aria-lable="Close">✕</button>
+			</div>
+			
+			<!-- TEST ELEMENT 19: aria-controls references non-existent ID -->
+			<div class="test-element">
+				<button aria-controls="non-existent-panel" aria-expanded="false">Toggle Panel</button>
+			</div>
+			
+			<!-- TEST ELEMENT 20: aria-owns references non-existent ID -->
+			<div class="test-element">
+				<div role="listbox" aria-owns="missing-option-id">
+					<div role="option">Option 1</div>
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 21: aria-activedescendant references non-descendant -->
+			<div class="test-element">
+				<div role="listbox" tabindex="0" aria-activedescendant="external-option">
+					<div role="option" id="internal-option">Internal Option</div>
+				</div>
+				<div role="option" id="external-option">External Option (not a descendant)</div>
+			</div>
+		</div>
+
+		<!-- 4.1.3 Status Messages -->
+		<div class="test-group">
+			<h3 class="test-group-title">4.1.3 Status Messages</h3>
+			<div class="test-group-description">Status messages must be announced to screen readers</div>
+			
+			<!-- TEST ELEMENT 1: Status without live region -->
+			<div class="test-element">
+				<div id="status-message" class="status-success">
+					Form submitted successfully!
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Error without live region -->
+			<div class="test-element">
+				<div id="error-message" class="status-error">
+					An error occurred. Please try again.
+				</div>
+			</div>
+			
+			<!-- TEST ELEMENT 3: Search results count without announcement -->
+			<div class="test-element">
+				<div class="status-info">
+					Found 42 results for "accessibility"
+				</div>
+				<!-- Should have role="status" or aria-live -->
+			</div>
+			
+			<!-- TEST ELEMENT 4: Loading indicator without live region -->
+			<div class="test-element">
+				<div class="status-loading">
+					⏳ Loading... Please wait.
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================ -->
+	<!-- LANDMARKS -->
+	<!-- ============================================ -->
+	
+	<section id="landmarks">
+		<h2>Landmark Violations</h2>
+		
+		<div class="test-group">
+			<h3 class="test-group-title">Landmark Structure Issues</h3>
+			<div class="test-group-description">Landmarks must be properly structured</div>
+			
+			<!-- TEST ELEMENT 1: Banner not at top level (landmark-banner-is-top-level) -->
+			<div class="test-element">
+				<main>
+					<header>
+						<p>This header is nested inside main (should be at top level)</p>
+					</header>
+				</main>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Duplicate main landmarks (landmark-no-duplicate-main) -->
+			<div class="test-element">
+				<main id="first-main">First main</main>
+				<main id="second-main">Second main (duplicate!)</main>
+			</div>
+			
+			<!-- TEST ELEMENT 3: Non-unique landmarks (landmark-unique) -->
+			<div class="test-element">
+				<nav aria-label="Primary">Primary nav</nav>
+				<nav aria-label="Primary">Another nav with same label</nav>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================ -->
+	<!-- LISTS -->
+	<!-- ============================================ -->
+	
+	<section id="lists">
+		<h2>List Structure Issues</h2>
+		
+		<div class="test-group">
+			<h3 class="test-group-title">Invalid List Structure</h3>
+			<div class="test-group-description">Lists must have proper structure</div>
+			
+			<!-- TEST ELEMENT 1: List with invalid children (list) -->
+			<div class="test-element">
+				<ul>
+					<div>This div should be an li</div>
+					<li>Proper list item</li>
+					<span>This span should be an li too</span>
+				</ul>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Listitem without parent list (listitem) -->
+			<div class="test-element">
+				<li>Orphan list item not inside ul/ol</li>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================ -->
+	<!-- FRAMES -->
+	<!-- ============================================ -->
+	
+	<section id="frames">
+		<h2>Frame Issues</h2>
+		
+		<div class="test-group">
+			<h3 class="test-group-title">Frame Accessibility</h3>
+			<div class="test-group-description">Frames must have accessible titles</div>
+			
+			<!-- TEST ELEMENT 1: iframe without title (frame-title) -->
+			<div class="test-element">
+				<iframe src="about:blank" width="200" height="100"></iframe>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================ -->
+	<!-- DUPLICATE IDs -->
+	<!-- ============================================ -->
+	
+	<section id="duplicates">
+		<h2>Duplicate IDs</h2>
+		
+		<div class="test-group">
+			<h3 class="test-group-title">Duplicate ID Attributes</h3>
+			<div class="test-group-description">IDs must be unique on the page</div>
+			
+			<!-- TEST ELEMENT 1: First duplicate ID -->
+			<div class="test-element">
+				<div id="duplicate-id">First element with this ID</div>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Second duplicate ID -->
+			<div class="test-element">
+				<div id="duplicate-id">Second element with same ID</div>
+			</div>
+			
+			<!-- TEST ELEMENT 3: Third duplicate ID -->
+			<div class="test-element">
+				<label>Duplicate ID input: <input type="text" id="duplicate-id"></label>
+			</div>
+		</div>
+		
+		<div class="test-group">
+			<h3 class="test-group-title">Duplicate IDs on Active Elements (duplicate-id-active)</h3>
+			<div class="test-group-description">IDs on focusable elements must be unique</div>
+			
+			<!-- TEST ELEMENT 1: First duplicate active ID -->
+			<div class="test-element">
+				<button id="action-btn">First Action</button>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Second duplicate active ID -->
+			<div class="test-element">
+				<button id="action-btn">Second Action (duplicate ID)</button>
+			</div>
+		</div>
+		
+		<div class="test-group">
+			<h3 class="test-group-title">Duplicate IDs in ARIA References (duplicate-id-aria)</h3>
+			<div class="test-group-description">IDs referenced by ARIA must be unique</div>
+			
+			<!-- TEST ELEMENT 1: First element with aria-referenced ID -->
+			<div class="test-element">
+				<span id="label-text">Description</span>
+				<input type="text" aria-labelledby="label-text">
+			</div>
+			
+			<!-- TEST ELEMENT 2: Second element with same ID -->
+			<div class="test-element">
+				<span id="label-text">Different description (duplicate ID)</span>
+				<input type="text" aria-labelledby="label-text">
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================ -->
+	<!-- EMPTY ELEMENTS -->
+	<!-- ============================================ -->
+	
+	<section id="empty">
+		<h2>Empty Interactive Elements</h2>
+		
+		<div class="test-group">
+			<h3 class="test-group-title">Empty Content</h3>
+			<div class="test-group-description">Interactive elements must have accessible names</div>
+			
+			<!-- TEST ELEMENT 1: Empty button -->
+			<div class="test-element">
+				<button></button>
+			</div>
+			
+			<!-- TEST ELEMENT 2: Empty link -->
+			<div class="test-element">
+				<a href="#"></a>
+			</div>
+			
+			<!-- TEST ELEMENT 3: Whitespace-only button -->
+			<div class="test-element">
+				<button>   </button>
+			</div>
+			
+			<!-- TEST ELEMENT 4: Empty heading -->
+			<div class="test-element">
+				<h3></h3>
+			</div>
+			
+			<!-- TEST ELEMENT 5: Empty table header -->
+			<div class="test-element">
+				<table border="1">
+					<tr><th></th><th>Column 2</th></tr>
+					<tr><td>Data</td><td>Data</td></tr>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<!-- Sticky footer for 2.4.11 test -->
+	<div class="sticky-banner">
+		⚠️ This sticky footer may obscure focused elements - demonstrating 2.4.11 Focus Not Obscured
+	</div>
+
+	<footer class="footer--with-sticky-offset">
+		<p>Test page for <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> accessibility testing.</p>
+	</footer>
+</body>
+</html>

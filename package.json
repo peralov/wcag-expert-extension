@@ -1,0 +1,44 @@
+{
+  "name": "wcag-expert",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Filip Peralov <fperalov@gmail.com> (https://github.com/peralov)",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/peralov/wcag-expert.git"
+  },
+  "type": "module",
+  "packageManager": "yarn@4.6.0",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint --ext .ts,.vue src/",
+    "lint:fix": "eslint --ext .ts,.vue src/ --fix",
+    "stylelint": "stylelint 'src/**/*.scss'",
+    "stylelint:fix": "stylelint 'src/**/*.scss' --fix",
+    "check": "yarn lint && yarn stylelint"
+  },
+  "dependencies": {
+    "axe-core": "^4.10.2",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@stylistic/stylelint-plugin": "^3.1.1",
+    "@types/chrome": "^0.0.287",
+    "@typescript-eslint/eslint-plugin": "^8.19.0",
+    "@typescript-eslint/parser": "^8.19.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "eslint": "^8.57.1",
+    "eslint-plugin-vue": "^9.32.0",
+    "postcss": "^8.5.3",
+    "postcss-scss": "^4.0.9",
+    "sass": "^1.83.1",
+    "stylelint": "^16.12.0",
+    "stylelint-config-standard-scss": "^14.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vue-eslint-parser": "^9.4.3"
+  }
+}

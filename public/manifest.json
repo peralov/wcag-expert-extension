@@ -1,0 +1,20 @@
+{
+	"manifest_version": 3,
+	"name": "WCAG Expert",
+	"version": "1.0.0",
+	"description": "In-browser accessibility inspector with axe-core and WCAG 2.0–2.2 checks",
+	"background": {
+		"service_worker": "background/sw.js",
+		"type": "module"
+	},
+	"action": {
+		"default_title": "WCAG Expert - Accessibility Inspector"
+	},
+	"permissions": ["scripting", "activeTab", "storage"],
+	"web_accessible_resources": [
+		{
+			"resources": ["ui/*", "ui.js", "assets/*", "content/styles.css"],
+			"matches": ["<all_urls>"]
+		}
+	]
+}

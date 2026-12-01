@@ -1,0 +1,66 @@
+// CSS Custom Properties - VS Code Dark Modern theme
+// Define all design tokens as CSS variables for runtime theming
+
+:root {
+	// Colors
+	--sr-color-bg: #1f1f1f;
+	--sr-color-bg-secondary: #181818;
+	--sr-color-surface: #2d2d2d;
+	--sr-color-surface-light: #3c3c3c;
+	--sr-color-text: #dedede;
+	--sr-color-text-muted: #c3c3c3;
+	--sr-color-accent: #0078d4;
+	--sr-color-accent-hover: #1a8cff;
+	--sr-color-border: #3c3c3c;
+	--sr-color-success: #89d185;
+	--sr-color-warning: #cca700;
+	--sr-color-error: #f14c4c;
+	--sr-color-info: #3794ff;
+
+	// Impact colors
+	--sr-color-impact-critical: #f14c4c;
+	--sr-color-impact-serious: #e9826a;
+	--sr-color-impact-moderate: #cca700;
+	--sr-color-impact-minor: #3794ff;
+	--sr-color-impact-unknown: #8c8c8c;
+
+	// Impact colors as RGB (for use with rgba())
+	--sr-color-impact-critical-rgb: 241, 76, 76;
+	--sr-color-impact-serious-rgb: 233, 130, 106;
+	--sr-color-impact-moderate-rgb: 204, 167, 0;
+	--sr-color-impact-minor-rgb: 55, 148, 255;
+
+	// Typography
+	--sr-font-family: 'Roboto', sans-serif;
+	--sr-font-family-mono: 'Roboto Mono', monospace;
+	--sr-font-size-xs: 11px;
+	--sr-font-size-sm: 12px;
+	--sr-font-size-base: 14px;
+	--sr-font-size-lg: 15px;
+	--sr-font-size-xl: 16px;
+
+	// Spacing
+	--sr-spacing-xs: 4px;
+	--sr-spacing-sm: 8px;
+	--sr-spacing-md: 12px;
+	--sr-spacing-lg: 16px;
+	--sr-spacing-xl: 24px;
+
+	// Border radius
+	--sr-radius-sm: 3px;
+	--sr-radius-md: 4px;
+	--sr-radius-lg: 6px;
+
+	// Shadows
+	--sr-shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+	--sr-shadow-md: 0 4px 8px rgb(0 0 0 / 50%);
+	--sr-shadow-lg: 0 8px 16px rgb(0 0 0 / 60%);
+
+	// Transitions
+	--sr-transition-fast: 100ms ease;
+	--sr-transition-normal: 200ms ease;
+
+	// Z-index
+	--sr-z-overlay: 2147483647;
+	--sr-z-highlight: 2147483646;
+}

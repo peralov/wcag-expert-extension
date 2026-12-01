@@ -1,0 +1,19 @@
+node_modules
+dist
+
+# Local environment files may contain secrets.
+.env*
+!.env.example
+
+# Yarn Berry generated files; keep configured project assets versioned.
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# Logs and operating-system metadata.
+*.log
+.DS_Store
+

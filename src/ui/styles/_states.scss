@@ -1,0 +1,32 @@
+// Scanning state
+.wcag-expert-is-scanning {
+	.wcag-expert-dock__content {
+		opacity: 0.6;
+		pointer-events: none;
+	}
+}
+
+// Inspecting state (applied to page body)
+.wcag-expert-is-inspecting {
+	cursor: crosshair !important;
+
+	* {
+		cursor: crosshair !important;
+	}
+}
+
+// Page changed state
+.wcag-expert-page-changed {
+	animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.7;
+	}
+}

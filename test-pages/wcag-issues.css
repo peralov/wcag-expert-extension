@@ -1,0 +1,642 @@
+/**
+ * WCAG 2.2 Test Page Styles
+ * Organized by purpose and WCAG criterion
+ */
+
+/* ===========================================
+   BASE STYLES
+   =========================================== */
+
+body {
+	font-family: Arial, sans-serif;
+	padding: 20px;
+	max-width: 1200px;
+	margin: 0 auto;
+	background: #f9f9f9;
+}
+
+header {
+	background: white;
+	padding: 20px;
+	margin-bottom: 30px;
+	border-radius: 8px;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+section {
+	background: white;
+	margin: 30px 0;
+	padding: 20px;
+	border-radius: 8px;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+h2 {
+	color: #333;
+	border-bottom: 3px solid #007bff;
+	padding-bottom: 10px;
+	margin-top: 0;
+}
+
+footer {
+	margin-top: 40px;
+	padding: 20px;
+	background: white;
+	text-align: center;
+	border-radius: 8px;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.footer--with-sticky-offset {
+	margin-bottom: 60px;
+}
+
+/* ===========================================
+   TEST GROUP STRUCTURE
+   =========================================== */
+
+.test-group {
+	margin: 30px 0;
+	padding: 20px;
+	background: #f8f9fa;
+	border-left: 4px solid #007bff;
+	border-radius: 4px;
+}
+
+.test-group-title {
+	font-size: 18px;
+	font-weight: bold;
+	color: #004085;
+	margin-bottom: 10px;
+}
+
+.test-group-description {
+	color: #666;
+	font-size: 14px;
+	margin-bottom: 20px;
+	font-style: italic;
+}
+
+.test-element {
+	background: white;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	padding: 15px;
+	margin: 15px 0;
+}
+
+/* ===========================================
+   1.3.2 MEANINGFUL SEQUENCE
+   =========================================== */
+
+.flex-reverse {
+	display: flex;
+	flex-direction: row-reverse;
+	gap: 10px;
+}
+
+.float-container {
+	overflow: hidden;
+}
+
+.float-right {
+	float: right;
+	width: 45%;
+}
+
+.float-left {
+	float: left;
+	width: 45%;
+}
+
+/* ===========================================
+   1.3.3 SENSORY CHARACTERISTICS
+   =========================================== */
+
+.btn-round {
+	border-radius: 50%;
+	width: 40px;
+	height: 40px;
+}
+
+.btn-square {
+	border-radius: 4px;
+	padding: 10px;
+}
+
+.flex-between {
+	display: flex;
+	justify-content: space-between;
+}
+
+.btn-confirm {
+	background: green;
+	color: white;
+	padding: 10px;
+}
+
+.btn-danger {
+	background: red;
+	color: white;
+	padding: 10px;
+}
+
+/* ===========================================
+   1.3.4 ORIENTATION
+   =========================================== */
+
+.orientation-box {
+	width: 400px;
+	height: 200px;
+	border: 2px solid #333;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* ===========================================
+   1.4.1 USE OF COLOR
+   =========================================== */
+
+.text-red {
+	color: red;
+}
+
+.text-blue {
+	color: blue;
+}
+
+.text-green {
+	color: green;
+}
+
+.text-orange {
+	color: orange;
+}
+
+.text-muted {
+	color: #666;
+}
+
+.list-unstyled {
+	list-style: none;
+	padding: 0;
+}
+
+/* ===========================================
+   1.4.3 CONTRAST (MINIMUM) - Violations
+   =========================================== */
+
+.low-contrast {
+	color: #999;
+	background: #aaa;
+	padding: 10px;
+}
+
+.contrast-gray-on-white {
+	color: #777;
+	background: #fff;
+}
+
+.btn-low-contrast {
+	background: #ddd;
+	color: #999;
+	border: none;
+	padding: 10px;
+}
+
+.input-low-contrast-bg {
+	background: #eee;
+}
+
+/* ===========================================
+   1.4.4 RESIZE TEXT
+   =========================================== */
+
+.no-resize {
+	font-size: 12px !important;
+	max-width: 200px;
+	overflow: hidden;
+}
+
+.text-viewport-units {
+	font-size: 2vw;
+}
+
+/* ===========================================
+   1.4.5 IMAGES OF TEXT
+   =========================================== */
+
+.cursor-pointer {
+	cursor: pointer;
+}
+
+/* ===========================================
+   1.4.10 REFLOW
+   =========================================== */
+
+.no-reflow {
+	width: 500px;
+	white-space: nowrap;
+}
+
+.table-wide {
+	width: 600px;
+	border-collapse: collapse;
+}
+
+.table-wide th,
+.table-wide td {
+	border: 1px solid #333;
+	padding: 10px;
+}
+
+/* ===========================================
+   1.4.11 NON-TEXT CONTRAST - Violations
+   =========================================== */
+
+.input-low-contrast-border {
+	border: 1px solid #ddd;
+}
+
+.opacity-low {
+	opacity: 0.3;
+}
+
+.btn-icon-low-contrast {
+	background: #eee;
+	border: none;
+	padding: 10px;
+}
+
+.icon-low-contrast {
+	color: #ccc;
+}
+
+/* ===========================================
+   1.4.12 TEXT SPACING
+   =========================================== */
+
+.tight-text {
+	letter-spacing: -1px;
+	line-height: 1;
+	word-spacing: -2px;
+}
+
+.fixed-height-20 {
+	height: 20px;
+	overflow: hidden;
+}
+
+.fixed-height-40 {
+	height: 40px;
+	overflow: hidden;
+	border: 1px solid #333;
+}
+
+/* ===========================================
+   1.4.13 CONTENT ON HOVER
+   =========================================== */
+
+.hover-content {
+	position: relative;
+}
+
+.hover-content .tooltip {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	background: #333;
+	color: white;
+	padding: 10px;
+	z-index: 100;
+	width: 200px;
+}
+
+.hover-content:hover .tooltip {
+	display: block;
+}
+
+.help-popup {
+	display: none;
+	background: #ffffcc;
+	padding: 10px;
+	border: 1px solid #333;
+}
+
+/* ===========================================
+   2.1.1 KEYBOARD - Violations
+   =========================================== */
+
+.fake-button {
+	background: #0056b3;
+	color: white;
+	padding: 10px;
+	display: inline-block;
+	cursor: pointer;
+}
+
+.fake-link {
+	color: blue;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.fake-dropdown {
+	border: 1px solid #ccc;
+	padding: 10px;
+	cursor: pointer;
+}
+
+.fake-dropdown-menu {
+	display: none;
+	position: absolute;
+	background: white;
+	border: 1px solid #ccc;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.draggable-item {
+	background: #f0f0f0;
+	padding: 20px;
+	border: 2px dashed #333;
+	cursor: grab;
+}
+
+/* ===========================================
+   2.1.2 NO KEYBOARD TRAP
+   =========================================== */
+
+.modal-box {
+	border: 2px solid #333;
+	padding: 20px;
+	background: #fff;
+}
+
+.widget-box {
+	padding: 20px;
+	background: #eee;
+}
+
+/* ===========================================
+   2.2.2 PAUSE, STOP, HIDE
+   =========================================== */
+
+.marquee-container {
+	height: 50px;
+	overflow: hidden;
+	border: 1px solid #333;
+}
+
+@keyframes blink {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0; }
+}
+
+.blink {
+	animation: blink 1s infinite;
+}
+
+.live-update-box {
+	padding: 10px;
+	background: #e8f5e9;
+}
+
+/* ===========================================
+   2.4.1 BYPASS BLOCKS
+   =========================================== */
+
+.nav-dark {
+	background: #333;
+	color: white;
+	padding: 10px;
+}
+
+.nav-dark a {
+	color: white;
+	margin-right: 15px;
+}
+
+.margin-top-sm {
+	margin-top: 10px;
+}
+
+/* ===========================================
+   2.4.3 FOCUS ORDER
+   =========================================== */
+
+.custom-order {
+	display: flex;
+	gap: 10px;
+}
+
+/* ===========================================
+   2.4.7 FOCUS VISIBLE - Violations
+   =========================================== */
+
+.no-focus:focus {
+	outline: none;
+}
+
+.custom-button-no-focus {
+	padding: 10px;
+	background: #0056b3;
+	color: white;
+	display: inline-block;
+	outline: none;
+}
+
+/* ===========================================
+   2.4.11 FOCUS NOT OBSCURED
+   =========================================== */
+
+.sticky-banner {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	background: #333;
+	color: white;
+	padding: 15px;
+	z-index: 1000;
+}
+
+.scroll-container {
+	position: relative;
+	height: 100px;
+	overflow: auto;
+}
+
+.sticky-header {
+	position: sticky;
+	top: 0;
+	background: #333;
+	color: white;
+	padding: 10px;
+}
+
+/* ===========================================
+   2.5.1 POINTER GESTURES
+   =========================================== */
+
+.gesture-box {
+	border: 2px solid #333;
+	padding: 20px;
+	text-align: center;
+}
+
+.text-small {
+	font-size: 12px;
+}
+
+.carousel-dots {
+	display: flex;
+	justify-content: center;
+	gap: 5px;
+}
+
+.dot-inactive {
+	color: #ccc;
+}
+
+/* ===========================================
+   2.5.7 DRAGGING MOVEMENTS
+   =========================================== */
+
+.drag-list {
+	list-style: none;
+	padding: 0;
+}
+
+.drag-list-item {
+	padding: 10px;
+	background: #f0f0f0;
+	margin: 5px 0;
+	cursor: grab;
+}
+
+.slider-track {
+	width: 200px;
+	height: 20px;
+	background: #ddd;
+	position: relative;
+	border-radius: 10px;
+}
+
+.slider-thumb {
+	width: 20px;
+	height: 20px;
+	background: #007bff;
+	border-radius: 50%;
+	position: absolute;
+	left: 50px;
+	cursor: grab;
+}
+
+/* ===========================================
+   2.5.8 TARGET SIZE
+   =========================================== */
+
+.tiny-button {
+	width: 20px;
+	height: 20px;
+	font-size: 8px;
+	padding: 0;
+}
+
+.small-icon-link {
+	font-size: 10px;
+	padding: 2px;
+}
+
+.crowded-links {
+	font-size: 11px;
+}
+
+/* ===========================================
+   3.2.6 CONSISTENT HELP
+   =========================================== */
+
+.help-note {
+	color: #666;
+	font-size: 12px;
+}
+
+/* ===========================================
+   3.3.1 ERROR IDENTIFICATION - Violations
+   =========================================== */
+
+.input-error {
+	border: 2px solid red;
+}
+
+.input-error-bg {
+	border: 2px solid red;
+	background: #ffeeee;
+}
+
+.error-text {
+	color: red;
+}
+
+/* ===========================================
+   3.3.8 ACCESSIBLE AUTHENTICATION
+   =========================================== */
+
+.captcha-box {
+	border: 1px solid #333;
+	padding: 20px;
+	background: #f0f0f0;
+	font-family: cursive;
+	font-size: 24px;
+	letter-spacing: 5px;
+}
+
+.puzzle-box {
+	border: 1px solid #333;
+	width: 200px;
+	height: 100px;
+	background: #ddd;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* ===========================================
+   4.1.3 STATUS MESSAGES - Violations
+   =========================================== */
+
+.status-success {
+	color: green;
+	padding: 10px;
+	background: #e8f5e9;
+}
+
+.status-error {
+	color: red;
+	padding: 10px;
+	background: #ffebee;
+}
+
+.status-info {
+	padding: 10px;
+	background: #e3f2fd;
+}
+
+.status-loading {
+	padding: 10px;
+	background: #fff3e0;
+}
+
+/* ===========================================
+   NON-TEXT CONTENT - Additional Elements
+   =========================================== */
+
+.decorative-graphic {
+	font-size: 24px;
+	color: #ffc107;
+}
+
