@@ -119,7 +119,6 @@ Handle messages from UI via background:
 -   `SCROLL_TO_NODE` → scroll element into view
 -   `INSPECT_NODE` → scroll and briefly highlight
 -   `CLEAR_SELECTION` → clear highlight
--   `EXPORT_JSON` → stringify scan, send `EXPORT_JSON_RESULT`
 -   `CLOSE_UI` → teardown
 -   `TOGGLE_DOCK` → update dock position
 
@@ -260,7 +259,6 @@ Separate components for each section:
 -   `SelectedElement.vue` - Selected element details
 -   `IssuesList.vue` - Issues for selected element
 -   `EmptyState.vue` - No issues message
--   `ExportPreview.vue` - JSON export preview
 
 ### Store
 
@@ -270,7 +268,7 @@ Composition API reactive state:
 
 -   `tabId`, `dockPosition`, `scanning`, `scan`
 -   `selectedNode`, `selectedIssues`
--   `pageChanged`, `inspectActive`, `lastExportJson`
+-   `pageChanged`, `inspectActive`
 
 Helper methods:
 

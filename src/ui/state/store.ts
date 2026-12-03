@@ -20,7 +20,6 @@ interface AppState {
 	pageChanged: boolean;
 	inspectActive: boolean;
 	autoScan: boolean;
-	lastExportJson: string;
 	connected: boolean;
 	// Impact filter: which levels to show (all enabled by default)
 	impactFilters: Set<IssueImpact>;
@@ -36,7 +35,6 @@ const state = reactive<AppState>({
 	pageChanged: false,
 	inspectActive: false,
 	autoScan: true,
-	lastExportJson: '',
 	connected: false,
 	impactFilters: new Set(IMPACT_LEVELS),
 });
@@ -87,10 +85,6 @@ export function useStore() {
 
 		setInspectActive(active: boolean) {
 			state.inspectActive = active;
-		},
-
-		setLastExportJson(json: string) {
-			state.lastExportJson = json;
 		},
 
 		setConnected(connected: boolean) {

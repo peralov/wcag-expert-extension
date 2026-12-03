@@ -517,12 +517,3 @@
 	text-align: center;
 	padding: var(--sr-spacing-lg);
 }
-
-// Export
-.wcag-expert-export__json {
-	font-size: 10px;
-	max-height: 200px;
-	overflow: auto;
-	white-space: pre-wrap;
-	word-break: break-all;
-}

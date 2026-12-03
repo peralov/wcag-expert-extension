@@ -10,7 +10,6 @@ const emit = defineEmits<{
 	startInspect: [];
 	stopInspect: [];
 	toggleAutoScan: [];
-	export: [];
 	close: [];
 }>();
 </script>
@@ -44,13 +43,6 @@ const emit = defineEmits<{
 				@click="emit('toggleAutoScan')"
 			>
 				Auto
-			</button>
-			<button
-				class="wcag-expert-button"
-				title="Export scan results as JSON"
-				@click="emit('export')"
-			>
-				Export
 			</button>
 			<button
 				class="wcag-expert-button wcag-expert-button--close"

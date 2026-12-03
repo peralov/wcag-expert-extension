@@ -178,10 +178,6 @@ function onPortMessage(message: ExtensionMessage): void {
 			}
 			break;
 
-		case 'EXPORT_JSON':
-			handleExportJson(tabId);
-			break;
-
 		case 'CLOSE_UI':
 			teardown();
 			break;
@@ -405,15 +401,6 @@ function handleScrollToNode(nodeId: string): void {
 		behavior: 'smooth',
 		block: 'center',
 		inline: 'center',
-	});
-}
-
-function handleExportJson(tabId: number): void {
-	const json = lastScan ? JSON.stringify(lastScan, null, 2) : '{}';
-	sendMessage({
-		type: 'EXPORT_JSON_RESULT',
-		tabId,
-		json,
 	});
 }
 

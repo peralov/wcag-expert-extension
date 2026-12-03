@@ -113,8 +113,6 @@ export type MessageType =
 	| 'CLEAR_SELECTION'
 	| 'SCROLL_TO_NODE'
 	| 'INSPECT_NODE'
-	| 'EXPORT_JSON'
-	| 'EXPORT_JSON_RESULT'
 	| 'CLOSE_UI'
 	| 'TOGGLE_DOCK'
 	| 'PAGE_CHANGED'

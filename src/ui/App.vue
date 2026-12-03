@@ -9,7 +9,6 @@ import AffectedElements from './components/AffectedElements.vue';
 import SelectedElement from './components/SelectedElement.vue';
 import IssuesList from './components/IssuesList.vue';
 import EmptyState from './components/EmptyState.vue';
-import ExportPreview from './components/ExportPreview.vue';
 
 const store = useStore(); 
 
@@ -115,11 +114,6 @@ function toggleAutoScan(): void {
 	sendMessage({ type: 'SET_AUTO_SCAN', tabId: store.state.tabId, enabled: newValue });
 }
 
-function exportJson(): void {
-	if (store.state.tabId === null) return;
-	sendMessage({ type: 'EXPORT_JSON', tabId: store.state.tabId });
-}
-
 function closeUi(): void {
 	if (store.state.tabId === null) return;
 	sendMessage({ type: 'CLOSE_UI', tabId: store.state.tabId });
@@ -163,12 +157,6 @@ function onPortMessage(message: ExtensionMessage): void {
 
 		case 'PAGE_CHANGED':
 			store.setPageChanged(true);
-			break;
-
-		case 'EXPORT_JSON_RESULT':
-			if ('json' in message) {
-				store.setLastExportJson(message.json);
-			}
 			break;
 
 		case 'ERROR':
@@ -225,7 +213,6 @@ function toggleImpactFilter(impact: IssueImpact): void {
 			@start-inspect="startInspect"
 			@stop-inspect="stopInspect"
 			@toggle-auto-scan="toggleAutoScan"
-			@export="exportJson"
 			@close="closeUi"
 		/>
 
@@ -307,14 +294,6 @@ function toggleImpactFilter(impact: IssueImpact): void {
 		>
 			<EmptyState message="No accessibility issues found on this page." />
 		</section>
-
-			<!-- Export Preview Section -->
-			<section
-				v-if="store.state.lastExportJson"
-				class="wcag-expert-section wcag-expert-section--export"
-			>
-				<ExportPreview :json="store.state.lastExportJson" />
-			</section>
 		</div>
 	</div>
 </template>

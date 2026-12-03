@@ -4,6 +4,8 @@ WCAG Expert is a Chrome extension for inspecting accessibility issues on the pag
 
 It is an automated review aid. It does not certify that a page conforms to WCAG and does not replace keyboard, screen reader, visual, or user testing.
 
+<img src="docs/images/wcag-screenshot.png" width="360" alt="WCAG Expert panel showing an affected link, its missing accessible name, and a suggested fix">
+
 ## What it does
 
 - Opens an in-page inspection panel when you click the extension toolbar icon.
@@ -12,7 +14,6 @@ It is an automated review aid. It does not certify that a page conforms to WCAG 
 - Groups findings by affected element and impact, with rule details, remediation guidance, and links to standards documentation.
 - Highlights an element when you select it from the findings or use Inspect mode on the page.
 - Detects many single-page application URL changes and can rescan automatically.
-- Shows a JSON preview of the current scan result in the panel.
 
 The panel currently docks on the right and shifts the page content to make room. It is an extension iframe injected into the page, not Chrome's native Side Panel.
 
@@ -21,7 +22,6 @@ The panel currently docks on the right and shifts the page content to make room.
 - Scans the active page only; it does not crawl a whole site.
 - Automated checks cannot determine every accessibility issue or fully judge context-dependent content such as whether alternative text is appropriate.
 - Findings can include false positives or require human review.
-- The Export action currently displays JSON in the panel; it does not download a file.
 - Page analysis and scan results are processed in the browser. The extension code does not upload page content or send telemetry. The interface currently loads Roboto fonts from Google Fonts, which makes requests to Google when the panel opens.
 - Chrome-internal pages and other restricted browser surfaces cannot be inspected.
 
@@ -51,7 +51,6 @@ To load the extension:
 3. Select a finding to highlight its element and review its details.
 4. Choose **Inspect** to point to an element on the page and review its findings.
 5. Use the impact filters to narrow the affected-elements list.
-6. Choose **Export** to display the current result as JSON in the panel.
 
 The **Auto** control enables or disables automatic rescanning after detected page URL changes. When it is off, the panel shows a page-changed prompt with a Rescan action.
 
@@ -97,7 +96,7 @@ test-pages/                  Manual accessibility fixtures
 
 ## Privacy
 
-The inspection code runs in the browser on the active page. It does not send page content or scan results to a WCAG Expert server. Opening the interface requests its Roboto fonts from Google Fonts. The JSON preview may contain the page URL and title, element selectors, snippets, and finding details.
+The inspection code runs in the browser on the active page. It does not send page content or scan results to a WCAG Expert server. Opening the interface requests its Roboto fonts from Google Fonts.
 
 ## Author
 

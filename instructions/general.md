@@ -15,7 +15,6 @@ The extension provides an **on-demand** WCAG 2.2 (A/AA/AAA) accessibility inspec
   - Short "what to do" bullets (guidance) per issue.
 - Highlights only the **currently selected node** on the page (minimal overlay).
 - Detects **SPA page changes** and prompts to rescan (no auto-rescan).
-- Provides **JSON export** of the current scan result.
 - All behavior is **local-only** (no remote APIs or telemetry).
 - **No inline styles**: all styling must be done via **Sass (.scss)** with CSS custom properties.
 
@@ -75,13 +74,12 @@ The extension provides an **on-demand** WCAG 2.2 (A/AA/AAA) accessibility inspec
    - Rendered as a docked panel inside the injected iframe.
    - Component-based architecture with separate Vue components for each section.
    - Layout:
-     - Header: title and controls (Scan, Inspect, Dock toggle, Export JSON, Close).
+     - Header: title and controls (Scan, Inspect, Dock toggle, Close).
      - "Page changed" prompt when SPA changes are detected.
      - Summary section (issues count, affected elements count).
      - Affected elements list (clickable, sorted by impact severity).
      - Selected element section (tag, id, classes, snippet, scroll/inspect actions).
      - Issues for selected element.
-     - Last JSON export preview.
    - Uses a small internal state store (Composition API) for reactive state.
    - VS Code Dark Modern theme styling.
 
@@ -173,7 +171,6 @@ wcag-expert/
         SelectedElement.vue
         IssuesList.vue
         EmptyState.vue
-        ExportPreview.vue
       state/
         store.ts
       types.ts
@@ -228,6 +225,5 @@ Use with `var(--sr-*)` throughout all SCSS files. No SCSS `$variables` except fo
 - Clicking an element in the list or using Inspect mode selects it
 - Selected element shows info + all issues in panel with highlight on page
 - SPA navigation triggers a "Page changed – Rescan" banner
-- Export JSON produces valid JSON representing `ScanResult`
 - No network calls are made
 - WCAG Expert's own UI elements are excluded from scan results

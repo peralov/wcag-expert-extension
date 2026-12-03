@@ -93,8 +93,6 @@ export type MessageType =
 	| 'SELECTION_CHANGED'
 	| 'CLEAR_SELECTION'
 	| 'SCROLL_TO_NODE'
-	| 'EXPORT_JSON'
-	| 'EXPORT_JSON_RESULT'
 	| 'CLOSE_UI'
 	| 'SET_AUTO_SCAN'
 	| 'PAGE_CHANGED'
@@ -168,17 +166,6 @@ export interface ScrollToNodeMessage extends BaseMessage {
 	nodeId: string;
 }
 
-export interface ExportJsonMessage extends BaseMessage {
-	type: 'EXPORT_JSON';
-	tabId: number;
-}
-
-export interface ExportJsonResultMessage extends BaseMessage {
-	type: 'EXPORT_JSON_RESULT';
-	tabId: number;
-	json: string;
-}
-
 export interface CloseUiMessage extends BaseMessage {
 	type: 'CLOSE_UI';
 	tabId: number;
@@ -215,8 +202,6 @@ export type ExtensionMessage =
 	| SelectionChangedMessage
 	| ClearSelectionMessage
 	| ScrollToNodeMessage
-	| ExportJsonMessage
-	| ExportJsonResultMessage
 	| CloseUiMessage
 	| SetAutoScanMessage
 	| PageChangedMessage

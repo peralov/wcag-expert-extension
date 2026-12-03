@@ -131,10 +131,6 @@ interface ScrollToNodeMessage extends BaseMessage {
 	nodeId: string;
 }
 
-interface ExportJsonMessage extends BaseMessage {
-	type: 'EXPORT_JSON';
-}
-
 interface CloseUiMessage extends BaseMessage {
 	type: 'CLOSE_UI';
 }
@@ -164,12 +160,6 @@ interface SelectionChangedMessage extends BaseMessage {
 // Page navigation detected
 interface PageChangedMessage extends BaseMessage {
 	type: 'PAGE_CHANGED';
-}
-
-// Export result
-interface ExportJsonResultMessage extends BaseMessage {
-	type: 'EXPORT_JSON_RESULT';
-	json: string;
 }
 
 // Error
